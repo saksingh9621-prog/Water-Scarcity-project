@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Good Bytes</title>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-image: url(image/other.jpg);
+        }
+        header {
+            background-color: #fff;
+            padding: 15px 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .logo {
+            height: 50px;
+        }
+        .header-content {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header-content h1 {
+            margin: 0;
+            font-size: 22px;
+            color: #004d40;
+        }
+        .search-container {
+            display: flex;
+            align-items: center;
+            margin-left: auto;
+        }
+        .searchInput {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            margin-right: 10px;
+            outline: none;
+        }
+        .GoButton {
+            padding: 10px 20px;
+            background-color: #00796b;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .GoButton:hover {
+            background-color: #005b4f;
+        }
+        .menu-bar {
+            background-color: #004d40;
+            padding: 10px;
+        }
+        .menu-bar ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            margin: 0;
+            padding: 0;
+        }
+        .menu-bar li {
+            margin: 0 15px;
+            position: relative;
+        }
+        .menu-bar a {
+            color: #fff;
+            font-weight: 500;
+            text-decoration: none;
+            padding: 10px;
+            display: block;
+            transition: color 0.3s;
+        }
+        .menu-bar a:hover, .menu-bar li.active a {
+            color: #80cbc4;
+        }
+        .intro, .details {
+            opacity: 0;
+            transform: translateX(-100px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .in-view {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .intro {
+            text-align: center;
+            padding: 50px 20px;
+            background-color: #fff;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            margin: 30px auto;
+            max-width: 1200px;
+        }
+        .intro h1 {
+            font-size: 32px;
+            color: #004d40;
+        }
+        .intro-text {
+            font-size: 18px;
+            color: #555;
+            line-height: 1.6;
+            margin-top: 20px;
+        }
+        .intro-img {
+            max-width: 70%;
+            height: auto;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        section {
+            margin: 40px auto;
+            max-width: 1200px;
+            padding: 20px;
+        }
+        .details, .key-facts {
+            background-color: #fff;
+            padding: 30px;
+            margin: 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            border-radius: 8px;
+        }
+        h2 {
+            font-size: 26px;
+            color: #004d40;
+            margin-bottom: 15px;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+        ul li {
+            font-size: 18px;
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+        .image-gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px;
+        }
+        .image-gallery img {
+            width: 150px;
+            height: auto;
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+        }
+        .image-gallery img:hover {
+            transform: scale(1.05);
+        }
+                footer {
+            background-color: #004d40;
+            color: white;
+            padding: 20px 10px;
+            text-align: center;
+            font-size: 16px;
+        }
+        footer a {
+            color: #80cbc4;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+        footer a:hover {
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <img src="image/logo.jng.png" alt="Logo" class="logo" />
+            <h1>Water Efficiency Knowledge Sharing Platform</h1>
+            <div class="search-container">
+                <input type="text" placeholder="Search..." class="searchInput" />
+                <button type="submit" class="GoButton">Go</button>
+            </div>
+        </div>
+    </header>
+
+    <nav class="menu-bar">
+        <ul>
+            <li class="active"><a href="Home.html"><i class='bx bx-home'></i> Home</a></li>
+            <li><a href="Solutions.html">Solutions</a></li>
+            <li><a href="Policies.html">Policies</a></li>
+            <li><a href="Resources.html">Resources</a></li>
+            <li><a href="Community.html">Community</a></li>
+            <li><a href="About.html">About</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section class="intro slide-in">
+            <h1>Resources</h1>
+            <img src="image/home.jng.jpg" alt="Water Scarcity" class="intro-img" />
+            <p class="intro-text">
+                India has diverse water resources, including:
+            </p>    
+        </section>
+
+
+        <section>
+                    <div class="intro slide-in" id="section1">
+                          <h1>Surface Water</h1>
+                          <img src="image/surface.jpg" alt="" width="700px";height="100%">
+            
+                          <p>1. Rivers: 12 major rivers, including Ganga, Brahmaputra, Indus, and Narmada.</p>
+                          <p>2. Lakes: 30 major lakes, including Lake Manasarovar and Lake Dal.</p>
+                          <p>3. Reservoirs: Over 5,000 man-made reservoirs.</p>
+                          <p>4. Wetlands: 25,000 wetlands covering 4.6 million hectares.</p>
+                    </div>
+        </section>
+
+        <section>
+                    <div class=" intro slide-in" id="section2">
+                    
+                          <h1>Groundwater</h1>
+                          <img src="image/ground.jpg" alt="">
+                          <p>1. Aquifers: 633 identified aquifers.</p>
+                          <p>2. Wells: Over 30 million wells.</p>
+                          <p>3. Tubewells: Over 1 million tubewells.</p>
+                    </div>
+        </section>
+        
+        <section>
+                        
+                    <div class="intro slide-in" id="section3">
+                          <h1>Rainwater Harvesting</h1>
+                          <img src="image/i00.jpg" alt="" width="300px";height="100%">
+                          <p>1. Rainfall: Average annual rainfall of 4,000 billion cubic meters.</p>
+                          <p>2. Watersheds: 5,345 watersheds.</p>
+                    
+                    </div>
+        </section>
+        
+        <section>
+            
+                    <div class="intro slide-in" id="section4">
+                        <h1>Other Water Resources</h1>
+                        <img src="image/other.jpg" alt="" width="700px";height="100%">
+                
+                        <p>1. Glaciers: 9,500 glaciers in the Himalayas.</p>
+                        <p>2. Ice Caps: 1,500 square kilometers of ice caps.</p>
+                        <p>3. Coastal Water: 7,517 km coastline.</p>
+
+                    </div>
+                    
+        </section>
+        
+        <section>
+                
+                    <div class="intro slide-in" id="section5">   
+                        <h1>Private Sector Initiatives</h1>
+                
+                        <p>1. Water conservation and recycling</p>
+                        <p>2. Rainwater harvesting</p>
+                        <p>3. Watershed development</p>
+                        <p>4. Water efficiency technologies</p>
+
+                    </div>
+                    
+        </section>            
+                
+                
+        <section>
+             <div class="intro slide-in" id="section6">
+                <h2>Some Essential Knowledge</h2>        
+                
+                <p>    
+                    India's water resources are crucial for its economy, food security, and human well-being. Effective management and conservation of these resources are essential to address the country's water challenges.
+                </p>
+                <p>
+                    Even after India has so many resources , every year some cities have to face water scarcity.
+                </p>
+                <p>
+                    Here are some of the cities that are badly affected:
+                </p>
+                    <ul>
+                         <li><strong>- Bengaluru:</strong> With over 3.7 lakh authorized deep borewells, Bengaluru is facing a severe water crisis, and nearly half of the 14,000 government-operated borewells have dried up.</li>
+                         <li><strong>- Chennai:</strong> Chennai is still reeling from its 2019 water crisis, and despite recent rainfall, the city remains vulnerable to water scarcity due to rapid industrialization and urbanization.</li>
+                         <li><strong>- Mumbai:</strong> Mumbai's water demand is increasing, and erratic rainfall patterns, combined with inadequate infrastructure, are exacerbating the crisis.</li>
+                         <li><strong>- Jaipur:</strong> Jaipur's expanding population and industrialization have led to increased water demand, surpassing available supply, and the city's aquifers are depleting rapidly.</li>
+                         <li><strong>- Delhi:</strong> Delhi faces acute water scarcity every summer, with contamination of the Yamuna and groundwater depletion being major concerns.</li>
+                         <li><strong>- Bathinda:</strong> Bathinda's agricultural overexploitation and dwindling groundwater reserves are causing severe water scarcity.</li>
+                         <li><strong>- Lucknow:</strong> Lucknow's residents extract groundwater equivalent to one-third of the Bhakra Nangal dam's capacity annually, leading to significant aquifer depletion.</li>
+                         <li><strong>- Rajasthan:</strong> Rajasthan is prone to water scarcity, with a decline in groundwater by 62.70% between 2008 and 2018.</li>
+                         <li><strong>- Karnataka:</strong> Karnataka's eastern plains are facing severe agrarian distress and domestic water shortages, with 19,000 villages affected.</li>
+                         <li><strong>- Jharkhand:</strong> Jharkhand's capital, Ranchi, is struggling with drinking water scarcity, and half of the state is drought-hit.</li>
+                        
+                    </ul>
+                    <div class="button">
+                       <li><a href="https://www.bing.com/search?q=cities+facing+water+scarcity+in+India+2024&safeSearch=strict&form=METAWA" class="btn">CLICK HERE TO LEARN MORE</a></li>
+
+                    </div>
+                
+                   
+                       
+                <p>
+                    These cities are not alone, as India's water crisis is expected to worsen, with estimates suggesting that the country will become a water-scarce nation by 2025.
+                </p>
+
+
+
+
+
+            </div>
+        </section>    
+        
+
+        <section class="intro slide-in">
+            <h2>India's Water Crisis Factors</h2>
+            <ul>
+                <li><strong>Population Growth:</strong> India's population is growing rapidly, increasing the demand for clean water.</li>
+                <li><strong>Climate Change:</strong> Irregular rainfall patterns and rising sea levels are affecting water availability.</li>
+                <li><strong>Inefficient Water Management:</strong> Poor water management and lack of infrastructure are exacerbating the crisis.</li>
+                <li><strong>Groundwater Depletion:</strong> Excessive groundwater extraction is depleting water sources.</li>
+                <li><strong>Pollution:</strong> Rapid urbanization and industrialization have polluted water bodies.</li>
+                <li><strong>Agricultural Practices:</strong> Inefficient agricultural practices and cultivation of water-guzzling crops like sugarcane contribute to water scarcity.</li>
+            </ul>
+            <h2>Consequences of India's Water Crisis</h2>
+            <ul>
+                <li><strong>Lack of Access to Safe Water:</strong> 35 million people in India lack access to safe water.</li>
+                <li><strong>Lack of Access to Sanitation:</strong> 678 million people in India lack access to a safe toilet.</li>
+                <li><strong>Water-Related Diseases:</strong> 21% of communicable diseases are linked to unsafe water.</li>
+                <li><strong>Child Mortality:</strong> 500 children under the age of five die from diarrhea each day in India.</li>
+            </ul>
+        </section>
+
+        <section class="image-gallery">
+            <img src="image/1.jng" alt="Image 1" />
+            <img src="image/2.jng" alt="Image 2" />
+            <img src="image/3.jng" alt="Image 3" />
+            <img src="image/4.jng" alt="Image 4" />
+            <img src="image/5.jng" alt="Image 5" />
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 2024 Good Bytes. All rights reserved.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const elements = document.querySelectorAll('.slide-in');
+
+            const slideInOnScroll = () => {
+                const windowHeight = window.innerHeight;
+                elements.forEach(element => {
+                    const elementTop = element.getBoundingClientRect().top;
+                    if (elementTop < windowHeight - 100) {
+                        element.classList.add('in-view');
+                    } else {
+                        element.classList.remove('in-view');
+                    }
+                });
+            };
+
+            slideInOnScroll();
+            window.addEventListener('scroll', slideInOnScroll);
+        });
+    </script>
+</body>
+</html>

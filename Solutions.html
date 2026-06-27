@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solutions</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/boxicons@latest/css/boxicons.min.css">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f7f6;
+            background-image: url(image/i33.jpg);
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            
+            overflow-x: hidden;
+            text-align: center;
+        }
+
+        header {
+            background-color: #fff;
+            padding: 15px 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            height: 50px;
+        }
+
+        .Toptitel h1 {
+            font-size: 22px;
+            color: #004d40;
+        }
+
+        .search-container {
+            display: flex;
+        }
+
+        .searchInput {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            margin-right: 10px;
+            outline: none;
+            transition: border 0.3s ease;
+        }
+
+        .searchInput:focus {
+            border-color: #00796b;
+        }
+
+        .GoButton {
+            padding: 10px 20px;
+            background-color: #00796b;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+
+        .GoButton:hover {
+            background-color: #005b4f;
+            transform: translateY(-3px);
+        }
+
+        .menu-bar {
+            background-color: #004d40;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .menu-bar ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            padding: 0;
+            margin: 0;
+        }
+
+        .menu-bar li {
+            margin: 0 15px;
+            position: relative;
+        }
+
+        .menu-bar a {
+            color: #fff;
+            font-weight: 500;
+            text-decoration: none;
+            padding: 10px;
+            display: block;
+        }
+
+        .menu-bar a:hover, .menu-bar li.active a {
+            color: #80cbc4;
+        }
+
+        .sub-menu-1 {
+            display: none;
+            position: absolute;
+            background-color: #004d40;
+            padding: 10px;
+            top: 100%;
+            left: 0;
+            z-index: 2000;
+        }
+
+        .menu-bar li:hover .sub-menu-1 {
+            display: block;
+        }
+
+        .sub-menu-1 ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .sub-menu-1 li {
+            padding: 5px 0;
+        }
+
+        .sub-menu-1 a {
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .sub-menu-1 a:hover {
+            background-color: #00796b;
+        }
+
+        .content {
+            padding: 50px 20px;
+            background-color: #fff;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            margin: 30px auto;
+            max-width: 800px;
+            text-align: left;
+        }
+
+        .section-intro, .section-water-scarcity, .section-solutions, .section-dams, .section-rainwater {
+            margin-bottom: 30px;
+        }
+
+        .section-intro h1, .section-solutions h1, .section-dams h2, .section-rainwater h2 {
+            color: #fff;
+            background-color: #005b4f;
+        }
+
+        .section-intro p, .section-water-scarcity p, .section-solutions p, .section-dams p, .section-rainwater p {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .section-intro img, .section-dams img, .section-rainwater img {
+            max-width: 100%;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        footer {
+            background-color: #004d40;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 16px;
+            margin-top: 30px;
+            width: 100%;
+            position: relative;
+            box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        footer nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        footer nav ul li {
+            margin: 0 10px;
+        }
+
+        footer nav ul li a {
+            color: #80cbc4;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        footer nav ul li a:hover {
+            color: #ffffff;
+        }
+
+        .in-view {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        footer, header {
+            opacity: 1 !important;
+            transform: none !important;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <img src="image/logo.jng.png" alt="Logo" class="logo">
+            <div class="Toptitel">
+                <h1>Water Efficiency Knowledge Sharing Platform</h1>
+            </div>
+            <div class="search-container">
+                <input type="text" placeholder="Search..." class="searchInput">
+                <button type="submit" class="GoButton">Go</button>
+            </div>
+        </div>
+    </header>
+
+    <nav class="menu-bar">
+        <ul>
+            <li><a href="Home.html"><i class='bx bx-home'></i> Home</a></li>
+            <li class="active"><a href="Solutions.html">Solutions</a></li>
+            <li><a href="Policies.html">Policies</a></li>
+            <li><a href="Resources.html">Resources</a></li>
+            <li><a href="Community.html">Community</a></li>
+            <li><a href="About.html">About</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section class="content">
+            <div class="section-intro">
+                <h1>One Platform Solutions</h1>
+                <p>Considering increasing causes. There are some efficient techniques to address water scarcity</p>
+            </div>
+            <div class="section-rainwater-harvesting">
+                <h1>WATER CONSERVATION TECHNIQUES</h1>
+                <h2>Rainwater Harvesting</h2>
+                <p>
+                    METHODS OF HARVESTING RAIN WATER<br>
+
+                    There are several methods of harvesting rain water as given below:
+                </p>
+                <ul>
+
+                    <li>1).Storing rain water in collection tanks</li>
+                    <li>2).Recharging ground water aquifers, from roof top run off</li> 
+                    <li>3).Recharging ground water aquifers with runoff from ground area</li>
+                    <li>4).Direct Use Storage</li>
+                    <li>4.Filling up bore wells</li>
+                    <li>5.Recharge pits</li>
+                    <li>6.Recharge or soakaway shafts</li>
+                    <li>7.Trenches for recharge</li>
+                    <li>8.Tank percolation</li>
+
+                </ul>    
+                
+            </div>
+            <div class="section-greywater">
+                <h1>Grey water reuse</h1>
+                   <p>
+                    Several methods of grey water reuse
+                   </p>
+                   <ul>
+                      <li>1.Direct Reuse</li>
+                      <li>2.Storage Tank System</li>
+                      <li>3.Drip Irrigation</li>
+                      <li>4.Mulch Basin</li>
+                      <li>5.Artificial Wetland</li>
+                      <li>6.Grey Water Pond</li>
+                      <li>7.Biological Treatment</li>
+                      <li>8.Chemical Treatment</li>
+                      <li>9.Membrane Bioreactor (MBR)</li>
+                      <li>10.Hybrid System</li>
+                   </ul>
+
+            </div>
+            <div class="section-drop">
+                <h2>Drip Irrigation Techniques
+                </h2>
+                  <ul>
+                    <li><strong>1.Water efficiency:</strong>Drip irrigation delivers water directly to the roots, minimizing evaporation and runoff.</li>
+                    <li><strong>2.Localized watering:</strong> Only the plants' root zones are targeted, avoiding water wastage on surrounding soil.</li>
+                    <li><strong>3.Reduced weed growth:</strong> Water is applied precisely, limiting moisture in areas where weeds could grow.</li>
+                    <li><strong>4.Low-pressure system:</strong> Drip irrigation operates efficiently at low water pressure, reducing energy costs.</li>
+                  </ul>
+                
+                
+            </div>
+            <div class="section-lowflow">
+                <h2>Low Flow Fixture Techniques</h2>
+                     <ul>
+                        <li><strong>1.Water conservation:</strong> Low-flow fixtures reduce water usage by limiting the flow rate, helping save water.</li>
+                        <li><strong>2.Energy savings:</strong> Less hot water consumption leads to reduced energy costs for heating water.</li>
+                        <li><strong>3.Pressure maintenance:</strong> Designed to provide sufficient pressure while using less water, ensuring functionality isn't compromised.</li>
+                        <li><strong>4.Easy installation:</strong> Can be retrofitted to existing plumbing systems without major modifications.</li>
+                     </ul>          
+            </div>
+
+            <div class="section-appliance">
+                <h2>Water Efficient Appliances</h2>
+                 <ul>
+                    <li><strong>1.Smart irrigation systems:</strong> Use weather data and soil moisture sensors to optimize watering schedules, reducing overwatering.</li>
+                    <li><strong>2.Mulching:</strong> Applying organic or inorganic mulch helps retain soil moisture and reduces evaporation.</li>
+                    <li><strong>3.Greywater recycling:</strong> Reusing water from sinks, showers, and washing machines for landscape irrigation or other non-potable uses.</li>
+                    <li><strong>4.Aerators for faucets:</strong> Installing faucet aerators mixes air with water, maintaining pressure while reducing water flow.</li>
+                    <li><strong>5.Drought-tolerant landscaping:</strong> Using native or drought-resistant plants that require minimal water.</li>
+                 </ul>
+
+            </div>
+
+            <div class="section-manage"></div>
+                <h1>WATER MANAGEMENT TECHNIQUES</h1>
+
+            </div>
+                
+            <div class="section-budget">
+                <h2>Water Budgeting Technique</h2>    
+                <p>Water budgeting is a systematic approach to allocating water resources based on priority, need, and availability.</p>
+                <ul>
+                    <li>1. Assess Water Availability: Determine total available water supply from various sources (rainfall, groundwater, surface water).</li>
+                    <li>2. Identify Water Demands: Calculate water requirements for different sectors (agriculture, industry, municipal, ecosystem).</li>
+                    <li>3. Prioritize Water Uses: Rank water uses based on importance, urgency, and economic value.</li>
+                    <li>4. Allocate Water: Assign specific water quantities to each sector/user based on priority and need.</li>
+                    <li>5. Monitor and Adjust: Continuously track water usage and adjust allocations as needed.</li>
+                </ul>
+            </div>
+            
+            <div class="section-metering">
+                <h2>Water Metering Technique</h2>
+                <p>Water metering is a crucial technique for managing water scarcity, ensuring efficient water use, and promoting sustainability. Here are some key water metering techniques and strategies to manage water scarcity effectively:</p>
+                <ul>
+                    <li>1. Smart Water Meters</li>
+                    <li>2. Prepaid Water Meters</li>
+                    <li>3. District Metering Areas (DMAs)</li>
+                    <li>4. AMR (Automatic Meter Reading) Systems</li>
+                    <li>5. Pressure-Reducing Valves</li>
+                    <li>6. Flow-Rate Meters</li>
+                    <li>7. Tiered Water Pricing with Meters</li>
+                    <li>8. Leak Detection Meters
+                    </li>
+                    <li>9. Water Audits
+                    </li>
+                    <li>10. Consumer Awareness through Metering
+                    </li>
+                </ul>
+
+            </div>
+            
+            <div class="section-pricing">
+                <h2>Water Pricing Technique</h2>
+                <p>Water pricing is a powerful tool to manage water scarcity by encouraging efficient use, reducing waste, and ensuring equitable distribution. Different water pricing techniques can help balance the need to conserve water while making it affordable for essential uses. Here are some key water pricing techniques used to manage water scarcity:
+                </p>
+                <ul>
+                    <li>1. Volumetric Pricing
+                    </li>
+                    <li>2. Tiered (Block) Pricing
+                    </li>
+                    <li>3. Seasonal Pricing
+                    </li>
+                    <li>4. Marginal Cost Pricing
+                    </li>
+                    <li>5. Full-Cost Pricing
+                    </li>
+                    <li>6. Prepaid Water Pricing
+                    </li>
+                    <li>7. Social/Equitable Pricing
+                    </li>
+                    <li>8. Scarcity Pricing
+                    </li>
+                    <li>9. Two-Part Tariff (Fixed and Variable Charge)
+                    </li>
+                    <li>10. Water Footprint Pricing
+                    </li>
+                    <li>11. Cross-Subsidization
+                    </li>
+                    
+                </ul>
+
+            </div>
+
+            <div class="section-recycling">
+                <h2>Water Recycling Technique</h2>
+                <p>Water recycling is an essential technique for addressing water scarcity, particularly in arid regions and areas experiencing droughts. It involves treating and reusing wastewater for various purposes, reducing the demand for freshwater. Here are some common water recycling techniques:
+                </p>
+                <ul>
+                    <li>1. Greywater Recycling
+                    </li>
+                    <li>2. Wastewater Treatment and Reuse
+                    </li>
+                    <li>3. Desalination of Wastewater
+                    </li>
+                    <li>4. Indirect Potable Reuse (IPR)
+                    </li>
+                    <li>5. Direct Potable Reuse (DPR)
+                    </li>
+                    <li>6. Rainwater Harvesting and Recycling
+                    </li>
+                    <li>7. Industrial Water Recycling
+                    </li>
+                    <li>8. Stormwater Capture and Reuse
+                    </li>
+                   
+                </ul>
+
+            </div>
+
+
+
+
+
+
+
+
+
+
+
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2024 Good Bytes. All rights reserved.</p>
+            <nav>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </nav>
+        </div>
+    </footer>
+</body>
+</html>

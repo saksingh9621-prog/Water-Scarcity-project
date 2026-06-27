@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solutions</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/boxicons@latest/css/boxicons.min.css">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f7f6;
+            overflow-x: hidden;
+            text-align: center;
+        }
+
+        header {
+            background-color: #fff;
+            padding: 15px 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            height: 50px;
+        }
+
+        .Toptitel h1 {
+            font-size: 22px;
+            color: #004d40;
+        }
+
+        .search-container {
+            display: flex;
+        }
+
+        .searchInput {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            margin-right: 10px;
+            outline: none;
+            transition: border 0.3s ease;
+        }
+
+        .searchInput:focus {
+            border-color: #00796b;
+        }
+
+        .GoButton {
+            padding: 10px 20px;
+            background-color: #00796b;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+
+        .GoButton:hover {
+            background-color: #005b4f;
+            transform: translateY(-3px);
+        }
+
+        .menu-bar {
+            background-color: #004d40;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .menu-bar ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            padding: 0;
+            margin: 0;
+        }
+
+        .menu-bar li {
+            margin: 0 15px;
+            position: relative;
+        }
+
+        .menu-bar a {
+            color: #fff;
+            font-weight: 500;
+            text-decoration: none;
+            padding: 10px;
+            display: block;
+        }
+
+        .menu-bar a:hover, .menu-bar li.active a {
+            color: #80cbc4;
+        }
+
+        .sub-menu-1 {
+            display: none;
+            position: absolute;
+            background-color: #004d40;
+            padding: 10px;
+            top: 100%;
+            left: 0;
+            z-index: 2000;
+        }
+
+        .menu-bar li:hover .sub-menu-1 {
+            display: block;
+        }
+
+        .sub-menu-1 ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .sub-menu-1 li {
+            padding: 5px 0;
+        }
+
+        .sub-menu-1 a {
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .sub-menu-1 a:hover {
+            background-color: #00796b;
+        }
+
+        .content {
+            padding: 50px 20px;
+            background-color: #fff;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            margin: 30px auto;
+            max-width: 800px;
+            text-align: left;
+        }
+
+        .section-intro, .section-water-scarcity, .section-solutions, .section-dams, .section-rainwater {
+            margin-bottom: 30px;
+        }
+
+        .section-intro h1, .section-solutions h1, .section-dams h2, .section-rainwater h2 {
+            color: #fff;
+            background-color: #005b4f;
+        }
+
+        .section-intro p, .section-water-scarcity p, .section-solutions p, .section-dams p, .section-rainwater p {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .section-intro img, .section-dams img, .section-rainwater img {
+            max-width: 100%;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        footer {
+            background-color: #004d40;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 16px;
+            margin-top: 30px;
+            width: 100%;
+            position: relative;
+            box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        footer nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        footer nav ul li {
+            margin: 0 10px;
+        }
+
+        footer nav ul li a {
+            color: #80cbc4;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        footer nav ul li a:hover {
+            color: #ffffff;
+        }
+
+        .in-view {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        footer, header {
+            opacity: 1 !important;
+            transform: none !important;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <img src="image/logo.jng.png" alt="Logo" class="logo">
+            <div class="Toptitel">
+                <h1>Water Efficiency Knowledge Sharing Platform</h1>
+            </div>
+            <div class="search-container">
+                <input type="text" placeholder="Search..." class="searchInput">
+                <button type="submit" class="GoButton">Go</button>
+            </div>
+        </div>
+    </header>
+
+    <nav class="menu-bar">
+        <ul>
+            <li><a href="Home.html"><i class='bx bx-home'></i> Home</a></li>
+            <li class="active"><a href="Solutions.html">Solutions</a></li>
+            <li><a href="Policies.html">Policies</a></li>
+            <li><a href="Resources.html">Resources</a></li>
+            <li><a href="Community.html">Community</a></li>
+            <li><a href="About.html">About</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section class="content">
+            <div class="section-intro">
+                <h1>One Platform Solutions</h1>
+                <p>The water crisis refers to a global situation where people in many areas lack access to sufficient water...</p>
+                <P>clean water, or both. Arid climate and densely populated areas have combined in many parts of the world to create
+                    water shortages, which are projected to worsen in the coming years due to population growth, water overuse, water
+                   pollution, and climate change. Specifically, climate change shifts precipitation patterns and causes the snow pack
+                   that recharges rivers to melt earlier in the year. Furthermore,rising sea levels associated with climate change 
+                   worsen saltwater intrusion.
+       
+                   Water scarcity refers to water shortages, which can be physical or economic (figure  13.3.a ).
+                   Physical water scarcity is the lack of sufficient water resources in an area; that is, water is depleted more 
+                   quickly than it is replenished. Unpredictable precipitation patterns associated with climate change, which increase
+                   the risk of flooding and drought, exacerbates physical water scarcity. Economic water scarcity occurs when people 
+                   cannot afford access to water.The United Nations estimates that over half of the global population faces water 
+                   scarcity for one or more months of the year (see The Sustainable Development Goals Report 2019). According to the
+                   World Health Organization and UNICEF, 785 million people lack access to even a basic drinking water service (see 
+                   Drinking Water) and two billion people lack access to improved sanitation as simple as a pit latrine (see Sanitation),
+                   and three billion people lack a facility to wash their hands (see Hand Hygiene for All). As a result, nearly 829,000 
+                   people die every year from diarrheal diseases, and 297,000 of those deaths occur among children under the age of five
+                   (see Drinking Water).
+                </P>
+            </div>
+            <div class="section-water-scarcity">
+                <p>Water scarcity refers to water shortages, which can be physical or economic...</p>
+                <img src="https://bio.libretexts.org/@api/deki/files/24578/Global_physical_and_economic_water_scarcity.png?revision=1&size=bestfit&width=946&height=478" alt="Global Water Scarcity">
+              <P>Figure  13.3.a :Regions facing or approaching water scarcity in 2012. Physical water stress occurs in the southwestern 
+                United States, the Middle East, North Africa, southern India, and southeast Australia. Economic water stress occurs in 
+                Central and East Africa, western India, and Southeast Asia. Image by World Water Assessment Programme (WWAP; public domain).
+            </P>
+            </div>
+            <div class="section-solutions">
+                <h1>Solutions for Addressing Water Shortages</h1>
+                <p>While some human activities have exacerbated the water crisis, humans have also developed technologies to better acquire 
+                    or conserve freshwater. Solutions to addressing water shortages include dams and reservoirs, rainwater harvesting, aqueducts, 
+                    desalination, water reuse, and water conservation.
+                </p>
+            </div>
+            <div class="section-dams">
+                <h2>Dams and Reservoirs</h2>
+                <p>Reservoirs (artificial lakes) that form behind dams in rivers can collect water during wet times and store it for use during 
+                    dry spells (figure  13.3.b). They also can be used for urban water supplies. Other benefits of dams and reservoirs are 
+                    hydroelectricity, flood control, and recreation. Some of the drawbacks are evaporative loss of water in arid climates and 
+                    downstream river channel erosion. Additionally, dams reduce water flow downstream, which could lead to political conflicts 
+                    when rivers span states or countries. 
+                    
+                    The negative ecosystem impacts of dams are another major drawback. For example, dams change a river to a lake habitat and 
+                    interfere with migration and spawning of fish. Furthermore, warming of the surface water in the reservoir influences the 
+                    temperature of the water downstream, impacting the fish and aquatic invertebrates that are adapted to colder water. Dams 
+                    also trap sediments that would otherwise continue to flow down the river, creating habitat and supplying nutrients 
+                    downstream.
+                </p>
+                <img src="https://bio.libretexts.org/@api/deki/files/30104/Hoover_Dam.jpg?revision=1&size=bestfit&width=695&height=521" alt="Hoover Dam">
+                <P>
+                    Figure  13.3.b The Hoover Dam on the Colorado River in Nevada. Behind the dam is Lake Mead, the largest reservoir in the 
+           United States. Image by Dsimic (CC-BY-SA).
+                </P>
+            </div>
+            <div class="section-rainwater">
+                <h2>Rainwater Harvesting</h2>
+                <p>Rainwater harvesting involves catching and storing rainwater before it reaches the ground. Figure  13.3.c shows a complex 
+                    rainwater harvesting system (rain water capture system) proposed for federal buildings, but smaller, simpler systems 
+                    (sometimes called rain barrels) can be used by individual homeowners (figure  13.3.d).
+                </p>
+                <img src="https://bio.libretexts.org/@api/deki/files/30108/Rain_barrel.jpg?revision=1" alt="Rain Barrel">
+                <P>Figure  13.3.c: The components of a rainwater harvesting system.
+
+                    The components of a rainwater harvesting system include the collection system consisting of the roof surface and gutters that 
+                    capture rain water and send it to the inlet filter, a screen that catches large debris. The first flush diverter removes 
+                    debris not captured by the inlet filter from the initial stream of rainwater. The storage tank is composed of food-grade 
+                    polyester resin material approved by the U.S. Food and Drug Administration (FDA), which is green in color and helps to reduce 
+                    bacterial growth. The overflow is a drainage spout that releases excess water if the storage tank is full. The control system 
+                    monitors the water level and filtration system, and the treatment system is responsible for filtration and disinfection, 
+                    treating water until it is potable (safe to drink). The pump moves water through the system to where it will be used, and the
+                    backflow preventer ensures that water cannot flow backwards through the system in cases of low water pressure (when the storage 
+                    tank is low). The flow meter (with data logger) measure water production. The power supply may rely on conventional energy 
+                    sources or solar energy, and the water level indicator monitors the water level in the storage tank. Caption modified from and 
+                    image from Office of Energy Efficiency and Renewable Energy, Department of Energy (public domain).
+                
+                    
+                </P>           
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2024 Your Company. All rights reserved.</p>
+            <nav>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </nav>
+        </div>
+    </footer>
+</body>
+</html>

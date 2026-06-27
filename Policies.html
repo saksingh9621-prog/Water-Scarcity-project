@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Policies</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/boxicons@latest/css/boxicons.min.css">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to bottom, #d0d9e3, #a0aab6); /* Greyish-blue gradient */
+            color: #333;
+            background-image: url(image/i2.jpg);
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            
+            text-align: center;
+        }
+
+        header {
+            background-color: #fff;
+            padding: 15px 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            height: 50px;
+        }
+
+        .Toptitel h1 {
+            font-size: 22px;
+            color: #004d40;
+        }
+
+        .search-container {
+            display: flex;
+        }
+
+        .searchInput {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            margin-right: 10px;
+            outline: none;
+            transition: border 0.3s ease;
+        }
+
+        .searchInput:focus {
+            border-color: #00796b;
+        }
+
+        .GoButton {
+            padding: 10px 20px;
+            background-color: #00796b;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+
+        .GoButton:hover {
+            background-color: #005b4f;
+            transform: translateY(-3px);
+        }
+
+        .menu-bar {
+            background-color: #004d40;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .menu-bar ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            padding: 0;
+            margin: 0;
+        }
+
+        .menu-bar li {
+            margin: 0 15px;
+            position: relative;
+        }
+
+        .menu-bar a {
+            color: #fff;
+            font-weight: 500;
+            text-decoration: none;
+            padding: 10px;
+            display: block;
+        }
+
+        .menu-bar a:hover, .menu-bar li.active a {
+            color: #80cbc4;
+        }
+
+        .sub-menu-1 {
+            display: none;
+            position: absolute;
+            background-color: #004d40;
+            padding: 10px;
+            top: 100%;
+            left: 0;
+            z-index: 2000;
+        }
+
+        .menu-bar li:hover .sub-menu-1 {
+            display: block;
+        }
+
+        .sub-menu-1 ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .sub-menu-1 li {
+            padding: 5px 0;
+        }
+
+        .sub-menu-1 a {
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .sub-menu-1 a:hover {
+            background-color: #00796b;
+        }
+
+        .content {
+            padding: 30px 20px;
+            background-color: #fff;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            margin: 30px auto;
+            max-width: 1000px;
+            text-align: left;
+            position: relative;
+        }
+
+        .slide-in {
+            opacity: 0;
+            transform: translateX(-100%);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .slide-in.in-view {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .content h1, .content h2 {
+            color: #003d4c;
+            margin: 20px 0;
+        }
+
+        .content img {
+            display: block;
+            margin: 20px auto;
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        .content ul {
+            margin: 0;
+            padding: 0;
+            list-style-type: disc;
+            margin-left: 20px;
+        }
+
+        .content li {
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+
+        .content p {
+            margin: 20px 0;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 600px) {
+            .content {
+                padding: 15px;
+                margin: 10px;
+            }
+
+            .content h1 {
+                font-size: 1.5em;
+            }
+
+            .content h2 {
+                font-size: 1.2em;
+            }
+        }
+
+        footer {
+            background-color: #004d40;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 16px;
+            margin-top: 30px;
+            width: 100%;
+            position: relative;
+            box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        footer nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        footer nav ul li {
+            margin: 0 10px;
+        }
+
+        footer nav ul li a {
+            color: #80cbc4;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        footer nav ul li a:hover {
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <img src="image/logo.jng.png" alt="Logo" class="logo">
+            <div class="Toptitel">
+                <h1>Water Efficiency Knowledge Sharing Platform</h1>
+            </div>
+            <div class="search-container">
+                <input type="text" placeholder="Search..." class="searchInput">
+                <button type="submit" class="GoButton">Go</button>
+            </div>
+        </div>
+    </header>
+
+    <nav class="menu-bar">
+        <ul>
+            <li><a href="Home.html"><i class='bx bx-home'></i> Home</a></li>
+            <li><a href="Solutions.html">Solutions</a></li>
+            <li class="active"><a href="Policies.html">Policies</a></li>
+            <li><a href="Resources.html">Resources</a></li>
+            <li><a href="Community.html">Community</a></li>
+            <li><a href="About.html">About</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section class="content">
+            <div class="slide-in" id="section1">
+                <h1>Governmental Policies And Initiatives To Address Water Scarcity</h1>
+                <img src="image/i8.jpg" alt="Water Scarcity">
+                <p>The Indian government has introduced a variety of policies and initiatives to tackle water scarcity. These 
+                policies aim to improve water availability, promote efficient water usage, and ensure sustainable water 
+                management across the country. Below are some of the key policies and programs initiated by the Indian 
+                government to address water scarcity:</p>
+            </div>
+
+            <div class="slide-in" id="section2">
+                <h1>1. National Water Policy (2012)</h1>
+                <img src="image/i9.jpg" alt="National Water Policy">
+                <p>The National Water Policy provides a comprehensive framework for water management in India. It emphasizes 
+                the need for efficient and equitable water use, conservation, and sustainability.</p>
+
+                <h2>Key Provisions:</h2>
+                <ul>
+                    <li>Integrated Water Resources Management (IWRM): Promotes the integrated management of water resources.</li>
+                    <li>Water as a Public Resource: Treats water as a community resource.</li>
+                    <li>Prioritization of Water Usage: Drinking water and sanitation are given the highest priority.</li>
+                    <li>Water Conservation and Rainwater Harvesting: Emphasizes conservation and efficient use of water.</li>
+                    <li>Groundwater Management: Advocates regulating the over-extraction of groundwater.</li>
+                </ul>
+            </div>
+
+            <div class="slide-in" id="section3">
+                <h1>2. Jal Jeevan Mission (2019)</h1>
+                <img src="image/i10.jpg" alt="Jal Jeevan Mission">
+                <p>The Jal Jeevan Mission aims to provide piped water supply to every rural household by 2024. It focuses on 
+                ensuring safe and adequate drinking water through the implementation of decentralized water supply systems.</p>
+
+                <h2>Key Objectives:</h2>
+                <ul>
+                    <li>Universal Coverage: Ensures every rural household has access to safe drinking water.</li>
+                    <li>Quality and Quantity: Ensures the quality and quantity of water is maintained.</li>
+                    <li>Wastewater Management: Promotes proper management of wastewater.</li>
+                    <li>Sustainability of Water Sources: Encourages rainwater harvesting and groundwater recharge.</li>
+                </ul>
+            </div>
+
+            <div class="slide-in" id="section4">
+                <h1>3. Atal Bhujal Yojana (2020)</h1>
+                <img src="image/i11.jpg" alt="Atal Bhujal Yojana">
+                <p>This government scheme focuses on sustainable groundwater management, particularly in water-stressed 
+                regions of India. Funded by the World Bank, it aims to improve groundwater levels by promoting community
+                participation and efficient water use in agriculture.</p>
+
+                <h2>Key Objectives:</h2>
+                <ul>
+                    <li>Groundwater Recharge: Encourages recharge measures, including the use of recharge pits, ponds, and check dams.</li>
+                    <li>Water Use Efficiency: Promotes efficient irrigation techniques like micro-irrigation (drip and sprinkler) 
+                    to reduce water wastage.</li>
+                    <li>Community Participation: Involves local communities in the management and monitoring of groundwater resources.</li>
+                </ul>
+            </div>
+
+            <div class="slide-in" id="section5">
+                <h1>4. Namami Gange Program (2014)</h1>
+                <img src="image/i12.jpg" alt="Namami Gange Program">
+                <p>The Namami Gange program is a flagship initiative to clean and rejuvenate the Ganga River, focusing on pollution
+                control and water conservation. While primarily an environmental and river-cleaning initiative, it addresses water
+                scarcity by improving water quality and promoting sustainable river basin management.</p>
+
+                <h2>Key Components:</h2>
+                <ul>
+                    <li>Pollution Control: Reducing industrial discharge, sewage treatment, and solid waste management along the Ganga and 
+                    its tributaries.</li>
+                    <li>Water Conservation: Promoting the conservation and efficient use of water in agriculture and industries along the
+                    river basin.</li>
+                    <li>River Rejuvenation: Enhancing the flow of rivers through ecological restoration and afforestation activities.</li>
+                </ul>
+            </div>
+
+            <div class="slide-in" id="section6">
+                <h1>5. Pradhan Mantri Krishi Sinchai Yojana (PMKSY) (2015)</h1>
+                <img src="image/i6.jpg" alt="PMKSY">
+                <p>PMKSY focuses on improving irrigation efficiency and ensuring that more crops are produced per drop of water. It aims 
+                to reduce water wastage in agriculture and increase the cultivable area under assured irrigation.</p>
+
+                <h2>Key Features:</h2>
+                <ul>
+                    <li>Har Khet Ko Pani (Water to Every Farm): Ensuring irrigation access to every farm.</li>
+                    <li>Per Drop More Crop: Promoting micro-irrigation techniques like drip and sprinkler irrigation to conserve water in 
+                    agriculture.</li>
+                    <li>Water Resource Development: Promotes the construction of farm ponds, check dams, and water harvesting structures 
+                    to store and utilize water effectively.</li>
+                </ul>
+            </div>
+
+            <div class="slide-in" id="section7">
+                <h1>6. National Water Mission (2011)</h1>
+                <img src="image/i7.jpg" alt="National Water Mission">
+                <p>Part of the National Action Plan on Climate Change, the National Water Mission aims to conserve water, minimize
+                wastage, and ensure its equitable distribution. It focuses on sustainable development of water resources,
+                particularly in the face of climate change.</p>
+
+                <h2>Key Objectives:</h2>
+                <ul>
+                    <li>Water Conservation: Encourages water-saving technologies and efficient use in various sectors, including agriculture,
+                    industry, and domestic use.</li>
+                    <li>Water Audits: Promotes conducting water audits in industries and urban areas to reduce water wastage.</li>
+                    <li>Climate Change Resilience: Focuses on building resilience to climate change impacts through better water management 
+                    practices.</li>
+                </ul>
+            </div>
+
+            <div class="slide-in" id="section8">
+                <h1>7. Jal Shakti Abhiyan (2019)</h1>
+                <img src="image/i51.jpg" alt="Jal Shakti Abhiyan">
+                <p>The Jal Shakti Abhiyan is a time-bound campaign that focuses on water conservation, rainwater harvesting, and
+                rejuvenation of water bodies across India. It is particularly active in water-stressed districts and regions.</p>
+
+                <h2>Key Focus Areas:</h2>
+                <ul>
+                    <li>Water Conservation and Rainwater Harvesting: Promotes activities like check dam construction and rooftop rainwater harvesting.</li>
+                    <li>Rejuvenation of Water Bodies: Emphasizes the restoration of ponds, lakes, and rivers to improve water availability.</li>
+                    <li>Public Participation: Engages local communities in water conservation efforts and management of water resources.</li>
+                </ul>
+            </div>
+
+            <div class="slide-in" id="section9">
+                <h1>8. Swachh Bharat Mission (2014)</h1>
+                <img src="image/i52.jpg" alt="Swachh Bharat Mission">
+                <p>While primarily focused on sanitation, the Swachh Bharat Mission also contributes to addressing water scarcity by
+                improving hygiene and reducing water pollution from waste.</p>
+
+                <h2>Key Goals:</h2>
+                <ul>
+                    <li>Open Defecation Free (ODF) India: Eliminates open defecation by providing toilets and promoting sanitation practices.</li>
+                    <li>Solid Waste Management: Encourages proper waste disposal and recycling to prevent water contamination.</li>
+                    <li>Public Awareness: Enhances public awareness about the importance of sanitation and clean water.</li>
+                </ul>
+            </div>
+
+            <div class="slide-in" id="section10">
+                <h1>9. Sustainable Development Goals (SDGs) - Water and Sanitation</h1>
+                <img src="image/i53.jpg" alt="Sustainable Development Goals">
+                <p>India's water policies are aligned with the United Nations' Sustainable Development Goals (SDGs), particularly
+                Goal 6, which focuses on ensuring availability and sustainable management of water and sanitation for all.</p>
+
+                <h2>Key Targets:</h2>
+                <ul>
+                    <li>Universal Access: Ensures access to safe and affordable drinking water and sanitation services for all.</li>
+                    <li>Water Quality: Aims to improve water quality by reducing pollution and minimizing the release of hazardous chemicals.</li>
+                    <li>Water Efficiency: Promotes the efficient use of water resources to support sustainable development.</li>
+                </ul>
+            </div>
+
+            <div class="slide-in" id="section11">
+                <h1>10. Model Groundwater (Sustainable Management) Bill</h1>
+                <img src="image/i66.jpg" alt="Model Groundwater Bill">
+                <p>The government has introduced a Model Groundwater Bill for states to regulate groundwater use and ensure sustainability.</p>
+
+                <h2>Key Provisions:</h2>
+                <ul>
+                    <li>Groundwater Ownership: Recognizes groundwater as a public resource.</li>
+                    <li>Licensing and Regulation: Introduces licensing for groundwater extraction.</li>
+                </ul>
+            </div>
+
+            <h2>Challenges in Policy Implementation</h2>
+            <ul>
+                <li>Inter-State Water Disputes: Conflicts between states over river water-sharing.</li>
+                <li>Implementation Gaps: Inadequate infrastructure and governance issues.</li>
+                <li>Public Awareness and Participation: A lack of awareness and involvement of local communities.</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy;  2024 Good Bytes. All rights reserved.</p>
+        <nav>
+            <ul>
+                <li><a href="PrivacyPolicy.html">Privacy Policy</a></li>
+                <li><a href="TermsOfService.html">Terms of Service</a></li>
+                <li><a href="Contact.html">Contact Us</a></li>
+            </ul>
+        </nav>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const slideInElements = document.querySelectorAll('.slide-in');
+            
+            const slideInOnScroll = () => {
+                const windowHeight = window.innerHeight;
+                
+                slideInElements.forEach(element => {
+                    const elementTop = element.getBoundingClientRect().top;
+                    
+                    if (elementTop < windowHeight - 100) {
+                        element.classList.add('in-view');
+                    } else {
+                        element.classList.remove('in-view');
+                    }
+                });
+            };
+
+            slideInOnScroll();
+            window.addEventListener('scroll', slideInOnScroll);
+        });
+    </script>
+</body>
+</html>

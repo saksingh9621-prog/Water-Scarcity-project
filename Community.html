@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Forum</title>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f7f6;
+        }
+        header {
+            background-color: #fff;
+            padding: 15px 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .logo {
+            height: 50px;
+        }
+        .header-content {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header-content h1 {
+            margin: 0;
+            font-size: 22px;
+            color: #004d40;
+        }
+        .search-container {
+            display: flex;
+            align-items: center;
+            margin-left: auto;
+        }
+        .searchInput {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            margin-right: 10px;
+            outline: none;
+        }
+        .GoButton {
+            padding: 10px 20px;
+            background-color: #00796b;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .GoButton:hover {
+            background-color: #005b4f;
+        }
+        .menu-bar {
+            background-color: #004d40;
+            padding: 10px;
+        }
+        .menu-bar ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            margin: 0;
+            padding: 0;
+        }
+        .menu-bar li {
+            margin: 0 15px;
+            position: relative;
+        }
+        .menu-bar a {
+            color: #fff;
+            font-weight: 500;
+            text-decoration: none;
+            padding: 10px;
+            display: block;
+            transition: color 0.3s;
+        }
+        .menu-bar a:hover, .menu-bar li.active a {
+            color: #80cbc4;
+        }
+        .forum-section, .submit-topic-section {
+            background-color: #fff;
+            margin: 20px auto;
+            padding: 20px;
+            max-width: 800px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            border-radius: 8px;
+        }
+        h1, h2 {
+            color: #004d40;
+        }
+        h2 {
+            margin-top: 0;
+        }
+        .topic-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .topic-list li {
+            border-bottom: 1px solid #ddd;
+            padding: 10px 0;
+        }
+        .topic-list li:last-child {
+            border-bottom: none;
+        }
+        .topic-list a {
+            color: #00796b;
+            text-decoration: none;
+        }
+        .topic-list a:hover {
+            text-decoration: underline;
+        }
+        .topic-list span {
+            display: block;
+            color: #555;
+            font-size: 14px;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+        label {
+            margin-top: 10px;
+            font-size: 16px;
+            color: #333;
+        }
+        input[type="text"], textarea {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            margin-top: 5px;
+        }
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        button {
+            margin-top: 10px;
+            padding: 10px 20px;
+            background-color: #00796b;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #004d40;
+        }
+        footer {
+            background-color: #004d40;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <img src="image/logo.jng.png" alt="Logo" class="logo" />
+            <h1>Community Forum</h1>
+            <div class="search-container">
+                <input type="text" placeholder="Search..." class="searchInput" />
+                <button type="submit" class="GoButton">Go</button>
+            </div>
+        </div>
+    </header>
+
+    <nav class="menu-bar">
+        <ul>
+            <li><a href="Home.html"><i class='bx bx-home'></i> Home</a></li>
+            <li><a href="Solutions.html">Solutions</a></li>
+            <li><a href="Policies.html">Policies</a></li>
+            <li><a href="Resources.html">Resources</a></li>
+            <li><a href="Community.html">Community</a></li>
+            <li><a href="About.html">About</a></li>
+        </ul>
+    </nav>
+
+    <section class="forum-section">
+        <h2>Topics</h2>
+        <ul class="topic-list" id="topic-list">
+            <li>
+                <a href="#">How to conserve water in daily life?</a>
+                <span>Posted by User123 | 10 Replies</span>
+            </li>
+            <li>
+                <a href="#">Best ways to use rainwater harvesting</a>
+                <span>Posted by WaterSaver | 5 Replies</span>
+            </li>
+            <li>
+                <a href="#">Discussion on climate change impacts on agriculture</a>
+                <span>Posted by GreenFarm | 20 Replies</span>
+            </li>
+        </ul>
+    </section>
+
+    <section class="submit-topic-section">
+        <h2>Create New Topic</h2>
+        <form id="submit-topic-form">
+            <label for="topic-title">Topic Title</label>
+            <input type="text" id="topic-title" name="title" placeholder="Enter your topic title" required>
+            
+            <label for="topic-content">Topic Description</label>
+            <textarea id="topic-content" name="content" placeholder="Write your topic description" required></textarea>
+            
+            <button type="submit">Submit Topic</button>
+        </form> 
+    </section>
+
+    <footer>
+        <p>&copy;  2024 Good Bytes. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        document.getElementById('submit-topic-form').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            // Get the values from the form
+            const title = document.getElementById('topic-title').value;
+            const content = document.getElementById('topic-content').value;
+
+            // Create a new list item
+            const newListItem = document.createElement('li');
+            newListItem.innerHTML = `
+                <a href="#">${title}</a>
+                <span>Posted by You | 0 Replies</span>
+            `;
+
+            // Add the new item to the top of the list
+            const topicList = document.getElementById('topic-list');
+            topicList.insertBefore(newListItem, topicList.firstChild);
+
+            // Clear the form
+            document.getElementById('submit-topic-form').reset();
+        });
+    </script>
+</body>
+</html>

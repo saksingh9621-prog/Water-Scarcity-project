@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Good Bytes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://unpkg.com/boxicons@latest/css/boxicons.min.css" />
+    <style>
+        body 
+        {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-image: url(image/i3.jpg);
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            overflow-x: hidden;
+            text-align: center;
+        }
+
+        header {
+            background-color: #fff;
+            padding: 15px 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            height: 50px;
+        }
+
+        .Toptitel h1 {
+            font-size: 22px;
+            color: #004d40;
+        }
+
+        .search-container {
+            display: flex;
+        }
+
+        .searchInput {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            margin-right: 10px;
+            outline: none;
+            transition: border 0.3s ease;
+        }
+
+        .searchInput:focus {
+            border-color: #00796b;
+        }
+
+        .GoButton {
+            padding: 10px 20px;
+            background-color: #00796b;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+
+        .GoButton:hover {
+            background-color: #005b4f;
+            transform: translateY(-3px);
+        }
+
+        .menu-bar {
+            background-color: #004d40;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .menu-bar ul {
+            list-style: none;
+            display: inline-flex;
+            justify-content: center;
+            margin: 0;
+            padding: 0;
+        }
+
+        .menu-bar li {
+            margin: 0 15px;
+        }
+
+        .menu-bar a {
+            color: #fff;
+            font-weight: 500;
+            text-decoration: none;
+            padding: 10px;
+            display: block;
+            position: relative;
+        }
+
+        .menu-bar a:hover, .menu-bar li.active a {
+            color: #80cbc4;
+        }
+
+        .intro, .details, .key-facts, .image-gallery {
+            text-align: center;
+            padding: 50px 20px;
+            background-color: #a5b8bd;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            margin: 30px auto;
+            opacity: 0;
+            transform: translateX(-100%);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+            max-width: 800px;
+        }
+
+        .intro h1 {
+            font-size: 32px;
+            color: #004d40;
+        }
+
+        .intro-text {
+            font-size: 18px;
+            color: #555;
+            line-height: 1.6;
+            margin-top: 20px;
+        }
+
+        .intro-img {
+            max-width: 100%;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .details h2, .key-facts h2 {
+            font-size: 26px;
+            color: #004d40;
+            margin-bottom: 15px;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        ul li {
+            font-size: 18px;
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 10px;
+            text-align: left;
+        }
+
+        .image-gallery img {
+            width: 150px;
+            height: auto;
+            border-radius: 8px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .image-gallery img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        footer {
+    background-color: #004d40;
+    color: rgb(245, 245, 245);
+    padding: 20px;
+    text-align: center;
+    font-size: 16px;
+    margin-top: 30px;
+    width: 100%;
+    position: relative; /* Adjust if needed for positioning */
+    box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.1); /* Optional: adds a shadow for better separation */
+}
+
+footer nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+}
+
+footer nav ul li {
+    margin: 0 10px;
+}
+
+footer nav ul li a {
+    color: #80cbc4;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+footer nav ul li a:hover {
+    color: #ffffff;
+}
+
+        /* Active class to trigger animation */
+        .in-view {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* Prevent footer and header from animating */
+        footer, header {
+            opacity: 1 !important;
+            transform: none !important;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <img src="image/logo.jng.png" alt="Logo" class="logo" />
+            <div class="Toptitel">
+                <h1>Water Efficiency Knowledge Sharing Platform</h1>
+            </div>
+            <div class="search-container">
+                <input type="text" placeholder="Search..." class="searchInput" />
+                <button type="submit" class="GoButton">Go</button>
+            </div>
+        </div>
+    </header>
+
+    <nav class="menu-bar">
+        <ul>
+            <li class="active"><a href="Home.html"><i class="bx bx-home"></i> Home</a></li>
+            <li><a href="Solutions.html">Solutions</a></li>
+            <li><a href="Policies.html">Policies</a></li>
+            <li><a href="Resources.html">Resources</a></li>
+            <li><a href="Community.html">Community</a></li>
+            <li><a href="About.html">About</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section class="intro">
+            <h1>Water Scarcity In India</h1>
+            <img src="image/man.jpg" alt="Water Scarcity" class="intro-img" />
+            <p class="intro-text">
+                Water scarcity is a pressing global concern, with particularly dire implications for India. As demand for water rises due to population growth and agricultural needs, available resources continue to dwindle.
+            </p>
+        </section>
+
+        <section class="details">
+            <h2>India's Water Crisis Factors</h2>
+            <ul>
+                <li><strong>Population Growth:</strong> Rising demand for clean water.</li>
+                <li><strong>Climate Change:</strong> Irregular rainfall patterns affecting water availability.</li>
+                <li><strong>Inefficient Water Management:</strong> Poor infrastructure exacerbates the crisis.</li>
+                <li><strong>Groundwater Depletion:</strong> Excessive groundwater extraction.</li>
+                <li><strong>Pollution:</strong> Rapid urbanization pollutes water bodies.</li>
+                <li><strong>Agricultural Practices:</strong> Water-guzzling crops contribute to scarcity.</li>
+            </ul>
+        </section>
+
+        <section class="key-facts">
+            <h2>Key Facts</h2>
+            <ul>
+                <li>4 billion people experience severe water scarcity annually.</li>
+                <li>Over 2 billion people live in areas with inadequate water supply.</li>
+                <li>Half the world’s population could face water scarcity by 2025.</li>
+                <li>700 million people could be displaced by water scarcity by 2030.</li>
+            </ul>
+        </section>
+
+        <section class="image-gallery">
+            <img src="image/i1.jpg" alt="Image 1" />
+            <img src="image/i2.jpg" alt="Image 2" />
+            <img src="image/i3.jpg" alt="Image 3" />
+            <img src="image/i4.jpg" alt="Image 4" />
+            <img src="image/i5.jpg" alt="Image 5" />
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Good Bytes. All rights reserved.</p>
+        <nav>
+            <ul>
+                <li><a href="#">Privacy Policy</a></li>
+                <li><a href="#">Terms of Service</a></li>
+                <li><a href="#">Contact Us</a></li>
+            </ul>
+        </nav>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const observerOptions = {
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver(function (entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('in-view');
+                    } else {
+                        entry.target.classList.remove('in-view');
+                    }
+                });
+            }, observerOptions);
+
+            // Select sections for animation
+            const sections = document.querySelectorAll('.intro, .details, .key-facts, .image-gallery');
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>
